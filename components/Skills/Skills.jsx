@@ -1,20 +1,29 @@
 import HyperOne from '../customH1/HyperOne';
 import SkillCard from './skillsCard/SkillsCard';
+// SiPlaywright exists in react-icons 5.3.0, the version in package-lock.json.
+// Newer releases of react-icons no longer include it: if the package is
+// updated and the build fails on this import, keep 5.3.0 or add an SVG file.
+import { SiPlaywright, SiN8N, SiProtractor } from 'react-icons/si';
+import { FaInfinity } from 'react-icons/fa';
 
-// A skill with an imageSrc renders as an icon card. A skill without one has no
-// icon in public/svg/skills and renders as a text chip in the same card style.
+// How a skill gets its icon (see SkillsCard.jsx):
+//   imageSrc          an SVG file in public/svg/skills
+//   imageSrc + themed a one-colour SVG file, drawn in the text colour
+//   icon + color      an icon from react-icons, already a dependency
+//   none of these     a text chip in the same card style
 const skillGroups = [
   {
     title: 'Current',
     skills: [
-      { name: 'Playwright' },
+      { name: 'Playwright', icon: SiPlaywright, color: '#2EAD33' },
       { name: 'TypeScript', imageSrc: '/svg/skills/Typescript.svg' },
       { name: 'JavaScript', imageSrc: '/svg/skills/javascript.svg' },
       { name: 'Node.js', imageSrc: '/svg/skills/nodejs.svg' },
-      { name: 'n8n' },
-      { name: 'Claude Code' },
-      { name: 'Cursor' },
-      { name: 'CI/CD' },
+      { name: 'n8n', icon: SiN8N, color: '#EA4B71' },
+      { name: 'Claude Code', imageSrc: '/svg/skills/claudecode.svg' },
+      { name: 'Cursor', imageSrc: '/svg/skills/cursor.svg', themed: true },
+      // CI/CD is not a product, so it has no logo: the usual loop symbol.
+      { name: 'CI/CD', icon: FaInfinity, color: '#0EA5E9' },
       { name: 'BrowserStack', imageSrc: '/svg/skills/browserstack.svg' },
       { name: 'API testing (Postman)', imageSrc: '/svg/skills/postman.svg' },
       { name: 'AWS', imageSrc: '/svg/skills/aws.svg' },
@@ -26,7 +35,7 @@ const skillGroups = [
     skills: [
       { name: 'WebdriverIO', imageSrc: '/svg/skills/wdio.svg' },
       { name: 'Selenium', imageSrc: '/svg/skills/selenium.svg' },
-      { name: 'Protractor' },
+      { name: 'Protractor', icon: SiProtractor, color: '#ED163A' },
       { name: 'Cucumber', imageSrc: '/svg/skills/cucumber.svg' },
       { name: 'Mocha', imageSrc: '/svg/skills/mocha.svg' },
     ],
@@ -52,6 +61,9 @@ const Skills = () => {
                 key={skill.name}
                 name={skill.name}
                 imageSrc={skill.imageSrc}
+                icon={skill.icon}
+                color={skill.color}
+                themed={skill.themed}
               />
             ))}
           </div>
