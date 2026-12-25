@@ -11,6 +11,7 @@ Live site: [hardikchotaliya.vercel.app](https://hardikchotaliya.vercel.app/)
 - **About**: who I am and what I work on now.
 - **What I do**: QA automation architecture, AI-assisted QA and LLM output validation, team leadership and release governance.
 - **Skills**: what I use today, and what I used earlier.
+- **Case studies**: the Playwright migration, the LLM-validation pipeline and the CI/CD rework, each as problem, what I built, result.
 - **Blog**: articles from [hardikchotaliya.hashnode.dev](https://hardikchotaliya.hashnode.dev/), read from its RSS feed.
 - **Certificates**
 - **Contact**
@@ -18,6 +19,8 @@ Live site: [hardikchotaliya.vercel.app](https://hardikchotaliya.vercel.app/)
 ## Where the copy lives
 
 The role, one-liner, stack line and About text are defined once in [`lib/profile.js`](lib/profile.js). The hero, `<title>`, meta description and og tags all read from it. The "N+ years" figure is computed there from a career start of October 2015; it is not typed anywhere.
+
+The case studies and their figures are at the top of [`components/caseStudies/CaseStudies.jsx`](components/caseStudies/CaseStudies.jsx). Every number there is one I supplied; none is estimated.
 
 ## How the blog cards stay current
 
@@ -54,7 +57,7 @@ npm start       # serve the production build
 
 ## Smoke test
 
-One Playwright spec, `tests/smoke.spec.js`, checks the built site in Chromium: the role in the title, og:title and hero; no outdated wording in the source or the page; each certificate shown once; the pinned article first; `/Test` gone; every internal link and anchor resolving. It blocks any request to another host and never submits the contact form.
+One Playwright spec, `tests/smoke.spec.js`, checks the built site in Chromium: the role in the title, og:title and hero; no outdated wording in the source or the page; each certificate shown once; the pinned article first; three case studies; `/Test` gone; every internal link and anchor resolving. It blocks any request to another host and never submits the contact form.
 
 ```bash
 npx playwright install chromium   # once

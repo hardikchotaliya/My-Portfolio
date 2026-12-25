@@ -8,6 +8,7 @@ import Offer from '@/components/offer/Offer';
 import Services from '@/components/services/Services';
 import Certificates from './../components/certificates/Certificates';
 import Blog from '@/components/blog/Blog';
+import CaseStudies from '@/components/caseStudies/CaseStudies';
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
 import { pageTitle, yearsOfExperience } from '@/lib/profile';
@@ -85,6 +86,9 @@ export default function Home({ years, posts }) {
         </div>
         <div className="mt-16">
           <Skills />
+        </div>
+        <div className="mt-16">
+          <CaseStudies />
         </div>
         <div className="mt-16">
           <Blog posts={posts} />
