@@ -87,7 +87,7 @@ export default function ContactMe() {
             Let&apos;s Connect!
           </h2>
           <p className="text-lg  mt-4">
-            Feel free to reach out! I&apos;m always excited to connect with like-minded professionals and explore new opportunities. Whether you have a project in mind or want to collaborate on innovative ideas, let&apos;s work together to create something amazing. Send me a message, and let&apos;s start the conversation!
+            Feel free to reach out! I&apos;m always excited to connect with like-minded professionals. Send me a message, and let&apos;s start the conversation!
           </p>
         </section>
         <section className="flex flex-col mx-8 sm:mx-16 mt-8 sm:mt-0">
