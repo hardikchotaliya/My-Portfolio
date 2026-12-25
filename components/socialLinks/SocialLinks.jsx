@@ -1,11 +1,6 @@
 import React from 'react';
-import {
-  AiOutlineCodepen,
-  AiFillLinkedin,
-  AiFillGithub,
-} from 'react-icons/ai';
-import { TbBrandLeetcode } from "react-icons/tb";
-import { SiDailydotdev } from "react-icons/si";
+import { AiFillLinkedin, AiFillGithub, AiFillYoutube } from 'react-icons/ai';
+import { SiHashnode } from 'react-icons/si';
 import styles from './social.module.css';
 import Anchor from '../link/Anchor';
 
@@ -25,21 +20,15 @@ const SocialLinks = () => {
     },
     {
       id: 3,
-      ariaLabel: 'dailydev',
-      href: 'https://app.daily.dev/hardikchotaliya',
-      icon: SiDailydotdev,
+      ariaLabel: 'hashnode',
+      href: 'https://hardikchotaliya.hashnode.dev/',
+      icon: SiHashnode,
     },
     {
       id: 4,
-      ariaLabel: 'codepen',
-      href: 'https://codepen.io/Hardik-Chotaliya',
-      icon: AiOutlineCodepen,
-    },
-    {
-      id: 5,
-      ariaLabel: 'leetcode',
-      href: 'https://leetcode.com/u/hardikchotaliya/',
-      icon: TbBrandLeetcode,
+      ariaLabel: 'youtube',
+      href: 'https://www.youtube.com/@HardikChotaliyaOfficial',
+      icon: AiFillYoutube,
     },
   ];
 

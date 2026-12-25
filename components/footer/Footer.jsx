@@ -1,6 +1,5 @@
-import { AiFillGithub, AiFillLinkedin, AiOutlineCodepen } from 'react-icons/ai';
-import { TbBrandLeetcode } from 'react-icons/tb';
-import { SiDailydotdev } from 'react-icons/si';
+import { AiFillGithub, AiFillLinkedin, AiFillYoutube } from 'react-icons/ai';
+import { SiHashnode } from 'react-icons/si';
 import Anchor from '../link/Anchor';
 
 export default function Footer() {
@@ -19,21 +18,15 @@ export default function Footer() {
     },
     {
       id: 3,
-      ariaLabel: 'dailydev',
-      href: 'https://app.daily.dev/hardikchotaliya',
-      icon: <SiDailydotdev size={40} />,
+      ariaLabel: 'hashnode',
+      href: 'https://hardikchotaliya.hashnode.dev/',
+      icon: <SiHashnode size={40} />,
     },
     {
       id: 4,
-      ariaLabel: 'codepen',
-      href: 'https://codepen.io/Hardik-Chotaliya',
-      icon: <AiOutlineCodepen size={40} />,
-    },
-    {
-      id: 5,
-      ariaLabel: 'leetcode',
-      href: 'https://leetcode.com/u/hardikchotaliya/',
-      icon: <TbBrandLeetcode size={40} />,
+      ariaLabel: 'youtube',
+      href: 'https://www.youtube.com/@HardikChotaliyaOfficial',
+      icon: <AiFillYoutube size={40} />,
     },
   ];
   return (
@@ -55,7 +48,7 @@ export default function Footer() {
       </p> */}
       <p className="text-center mt-4 text-lg font-bold">
         © {new Date().getFullYear()} Hardik Chotaliya. All rights reserved.
-        Created by&nbsp;
+        Template by&nbsp;
         <a
           href="https://www.linkedin.com/in/hadil-ben-abdallah"
           target="_blank"
