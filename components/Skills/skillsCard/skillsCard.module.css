@@ -17,3 +17,16 @@
   border-radius: 50%;
   border: 2px solid var(--textColor);
 }
+
+/* Text chip: a skill that has no icon. Same surface, border and hover colour
+   as .card; the width follows the label and it stays a pill on hover. */
+.chip {
+  width: auto;
+  min-width: 70px;
+  align-items: center;
+  padding: 0 16px;
+}
+.chip:hover {
+  padding: 0 16px;
+  border-radius: 35px;
+}

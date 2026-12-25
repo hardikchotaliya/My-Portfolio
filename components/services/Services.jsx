@@ -1,68 +1,39 @@
 import ServicesCard from './ServiceCard';
 import HyperOne from '../customH1/HyperOne';
 
+// "What I do". Each description is 20 words or fewer and states only facts
+// that are already public.
 const cards = [
   {
-    src: '/svg/frontend.svg',
-    alt: 'Agile Testing & Sprint Management',
-    title: 'Agile Testing & Sprint Management',
+    src: '/svg/framework.svg',
+    title: 'QA automation architecture',
     description:
-      'Streamline QA processes in Agile to ensure timely and well-tested feature deliveries.',
+      'Took one UI suite from Protractor to WebdriverIO to Playwright + TypeScript, and automated 75% of the regression process.',
   },
   {
     src: '/svg/automation.svg',
-    alt: 'Test Automation',
-    title: 'Test Automation',
+    title: 'AI-assisted QA and LLM output validation',
     description:
-      'Automate testing for web, mobile, and APIs to ensure consistent quality and save manual effort.',
+      'Built an LLM-validation pipeline in n8n for catalog-content checks that took about 30 minutes per product by hand.',
   },
   {
-    src: '/svg/api.svg',
-    alt: 'API Testing',
-    title: 'API Testing',
+    src: '/svg/sprint.svg',
+    title: 'Team leadership and release governance',
     description:
-      'Validate APIs for seamless communication and reliable data exchange across systems.',
+      'Cimpress High Ownership Award, March 2023. Speaker at The Test Tribe Mumbai, 2025. Daily test execution rate above 90%.',
   },
-  {
-    src: '/svg/framework.svg',
-    alt: 'Framework Design',
-    title: 'Framework Design',
-    description:
-      'Develop scalable automation frameworks using tools like WebdriverIO and TypeScript.',
-  },
-  // {
-  //   src: '/svg/frontend.svg',
-  //   alt: 'Continuous Integration & Delivery',
-  //   title: 'Continuous Integration & Delivery',
-  //   description:
-  //     'Implement automation in CI/CD pipelines for rapid and reliable software releases.',
-  // },
-  // {
-  //   src: '/svg/frontend.svg',
-  //   alt: 'Performance Testing',
-  //   title: 'Performance Testing',
-  //   description:
-  //     'Enhance system performance using tools like K6 and Grafana for fast and stable experiences.',
-  // },
 ];
 
 const Services = () => {
-  // const breif = `As an Automation Test Engineer, I provide comprehensive test automation services, including framework development, test script creation, and CI/CD integration. With expertise in leading automation tools and a focus on efficiency and reliability, I deliver robust testing solutions that ensure high-quality software and faster release cycles.`;
-  const breif = `As a highly skilled Automation Test Engineer/SDET, I specialize in ensuring seamless, high-quality software releases through robust test automation, precise quality assurance, and advanced testing strategies. With expertise in designing scalable automation frameworks, implementing CI/CD pipelines, and leveraging modern testing tools, I deliver reliable software systems that enhance user satisfaction and drive business success.`;
   return (
-    <div id="services">
-      <HyperOne value={'Services'} />
-      <div className="my-5">
-        <p className="lg:text-2xl lg:text-center text-xl p-4 text-justify">
-          {breif}
-        </p>
-      </div>
-      <div className="my-12 grid lg:grid-cols-4 sm:grid-cols-1 m-5 md:grid-cols-2 gap-8">
+    <div id="what-i-do">
+      <HyperOne value={'What I do'} />
+      <div className="my-12 grid lg:grid-cols-3 sm:grid-cols-1 m-5 md:grid-cols-2 gap-8">
         {cards.map((card, index) => (
           <ServicesCard
-            key={index}
+            key={card.title}
             src={card.src}
-            alt={card.alt}
+            alt={card.title}
             title={card.title}
             description={card.description}
             className={`logo${index + 1}`}
