@@ -1,0 +1,184 @@
+// @ts-check
+// Smoke spec for the acceptance criteria of the site.
+// Chromium only, against a production build, no retries, no form submission.
+// Every request to a host other than the local server is blocked and counted;
+// each test fails if the page tried to make one.
+import { test, expect } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(__dirname, '..');
+
+const FORBIDDEN = [
+  'Automation Test Engineer',
+  'Available for work',
+  'Under Construction',
+  '10 Years',
+  'specalize',
+  'bussiness',
+  'web3',
+  'freelancer',
+];
+
+const ROLE = 'QA Automation Architect';
+
+const PINNED_ARTICLE =
+  'https://hardikchotaliya.hashnode.dev/i-let-ai-write-my-e2e-tests-for-30-days-an-honest-verdict-from-a-qa-lead';
+
+/** Returns the forbidden strings found in `text`, ignoring case. */
+function forbiddenIn(text) {
+  const haystack = text.toLowerCase();
+  return FORBIDDEN.filter((needle) => haystack.includes(needle.toLowerCase()));
+}
+
+/** @type {string[]} */
+let externalRequests;
+
+test.beforeEach(async ({ context, baseURL }) => {
+  externalRequests = [];
+  const localHost = new URL(baseURL ?? '').host;
+  await context.route('**/*', (route) => {
+    const url = route.request().url();
+    if (new URL(url).host === localHost) return route.continue();
+    externalRequests.push(url);
+    return route.abort();
+  });
+});
+
+test.afterEach(() => {
+  expect(externalRequests, 'requests to other hosts').toEqual([]);
+});
+
+test('forbidden strings are absent from the source', () => {
+  // Every file git knows about or would add, minus images, the lockfile and
+  // this folder (which has to spell the strings out).
+  const files = execFileSync(
+    'git',
+    ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+    { cwd: ROOT, encoding: 'utf8' }
+  )
+    .split('\0')
+    .filter(Boolean)
+    .filter((file) => !file.startsWith('tests/'))
+    .filter((file) => file !== 'package-lock.json')
+    .filter((file) => !/\.(png|jpe?g|gif|ico|webp|svg)$/i.test(file))
+    .filter((file) => fs.existsSync(path.join(ROOT, file)));
+
+  expect(files.length).toBeGreaterThan(20);
+
+  const hits = files.flatMap((file) =>
+    forbiddenIn(fs.readFileSync(path.join(ROOT, file), 'utf8')).map(
+      (found) => `${file}: "${found}"`
+    )
+  );
+  expect(hits).toEqual([]);
+});
+
+test('forbidden strings are absent from the rendered HTML', async ({
+  page,
+  request,
+}) => {
+  const served = await request.get('/');
+  expect(served.status()).toBe(200);
+  expect(forbiddenIn(await served.text()), 'served HTML').toEqual([]);
+
+  await page.goto('/');
+  expect(forbiddenIn(await page.content()), 'rendered DOM').toEqual([]);
+});
+
+test('title, og:title and the hero carry the role', async ({ page }) => {
+  /** @type {string[]} */
+  const pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+
+  await page.goto('/');
+
+  await expect(page).toHaveTitle(new RegExp(ROLE));
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    'content',
+    new RegExp(ROLE)
+  );
+  await expect(page.locator('#home')).toContainText(ROLE);
+  expect(pageErrors, 'uncaught errors on load').toEqual([]);
+});
+
+test('each certificate image appears exactly once', async ({ page }) => {
+  await page.goto('/');
+
+  // next/image rewrites src to /_next/image?url=<original>; compare originals.
+  const original = (/** @type {string | null} */ src) => {
+    const url = new URL(src ?? '', 'http://localhost');
+    return url.searchParams.get('url') ?? url.pathname;
+  };
+
+  const certificates = page.locator('#certificates img');
+  await expect(certificates).not.toHaveCount(0);
+
+  const sources = (
+    await certificates.evaluateAll((images) =>
+      images.map((image) => image.getAttribute('src'))
+    )
+  ).map(original);
+  const everyImage = (
+    await page
+      .locator('img')
+      .evaluateAll((images) => images.map((image) => image.getAttribute('src')))
+  ).map(original);
+
+  for (const source of sources) {
+    expect(
+      everyImage.filter((candidate) => candidate === source),
+      `${source} in the DOM`
+    ).toHaveLength(1);
+  }
+
+  // Alt text is "name, issuer, year".
+  for (const alt of await certificates.evaluateAll((images) =>
+    images.map((image) => image.getAttribute('alt'))
+  )) {
+    expect(alt).toMatch(/^.+, .+, (19|20)\d{2}$/);
+  }
+});
+
+test('the first blog card links to the pinned article', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#blog a').first()).toHaveAttribute(
+    'href',
+    PINNED_ARTICLE
+  );
+});
+
+test('/Test returns 404', async ({ request }) => {
+  const response = await request.get('/Test');
+  expect(response.status()).toBe(404);
+});
+
+test('every internal link and anchor resolves', async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  await page.goto('/');
+  const origin = new URL(baseURL ?? '').origin;
+
+  const hrefs = await page
+    .locator('a[href], link[rel="manifest"], link[rel="icon"]')
+    .evaluateAll((elements) => elements.map((el) => el.getAttribute('href')));
+
+  const internal = [...new Set(hrefs)]
+    .map((href) => new URL(href ?? '', `${origin}/`))
+    .filter((url) => url.origin === origin);
+
+  expect(internal.length).toBeGreaterThan(5);
+
+  for (const url of internal) {
+    const response = await request.get(url.pathname);
+    expect(response.status(), `GET ${url.pathname}`).toBe(200);
+
+    if (url.hash && url.pathname === '/') {
+      const id = decodeURIComponent(url.hash.slice(1));
+      await expect(page.locator(`[id="${id}"]`), `anchor ${url.hash}`).toHaveCount(1);
+    }
+  }
+});
