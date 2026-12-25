@@ -1,0 +1,200 @@
+[
+  {
+    "title": "I Let AI Write My E2E Tests for 30 Days: An Honest Verdict from a QA Lead",
+    "description": "A QA Lead spends 30 days using Claude, Cursor, and Antigravity to draft E2E tests. Here's what AI got right, where it broke, and what it means for QA.",
+    "link": "https://hardikchotaliya.hashnode.dev/i-let-ai-write-my-e2e-tests-for-30-days-an-honest-verdict-from-a-qa-lead",
+    "image": "https://cdn.hashnode.com/uploads/covers/6367a46e4eeb55c059f203cc/2990a6db-a8cb-4f67-b2d5-c20575ae35e4.png"
+  },
+  {
+    "title": "How to Install Kiwi TCMS using Docker: Complete Guide for QA Professionals",
+    "description": "Learn how to install Kiwi TCMS using Docker with this step-by-step guide for QA professionals. Fast, secure, and easy setup for test case management.",
+    "link": "https://hardikchotaliya.hashnode.dev/kiwi-tcms-docker-installation-guide",
+    "image": "https://cdn.hashnode.com/res/hashnode/image/upload/v1756465698981/2c36ac77-c8fa-42f4-aaed-ca00204df695.png"
+  },
+  {
+    "title": "Discover 5 Hidden Chrome DevTools Features for QA 🕵️‍♂️🔧",
+    "description": "This article provides insights into hidden Chrome DevTools features every QA should know.",
+    "link": "https://www.linkedin.com/pulse/5-hidden-chrome-devtools-features-every-qasdet-must-know-chotaliya-yizof/",
+    "image": "/imgs/article31.jpg"
+  },
+  {
+    "title": "🎨 The Art of Writing Awesome Commit Messages for QA Engineers (SDETs/QA)",
+    "description": "Learn how QA Engineers and SDETs can write clear, effective commit messages to streamline testing, debug faster, and collaborate seamlessly.",
+    "link": "https://hardikchotaliya.hashnode.dev/commit-messages-for-qa-engineers",
+    "image": "/imgs/article30.png"
+  },
+  {
+    "title": "✨ Revolutionizing QA: Responsively App for Rapid Responsive Testing",
+    "description": "Discover how Responsively App empowers QA professionals with rapid, efficient testing of web applications across multiple devices.",
+    "link": "https://hardikchotaliya.hashnode.dev/responsively-app-for-qa-responsive-testing",
+    "image": "/imgs/article29.jpg"
+  },
+  {
+    "title": "🏆 Crafting the Perfect Tech Resume: A Guide for IT Professionals",
+    "description": "Learn how to create an impactful tech resume with expert tips on design, content, skills, and tools. Stand out to recruiters and ace your job search!",
+    "link": "https://hardikchotaliya.hashnode.dev/craft-perfect-tech-resume",
+    "image": "/imgs/article28.jpg"
+  },
+  {
+    "title": "📝 Mastering Test Data Generation: Tools, Tips, and Real-Life Experiences from a QA Pro 🧒",
+    "description": "Unleash the power of test data generation in QA testing! Explore tools, plugins, and strategies for building realistic datasets that enhance test accuracy.",
+    "link": "https://hardikchotaliya.hashnode.dev/mastering-test-data-generation-tools-tips-plugins-for-qa-testing",
+    "image": "/imgs/article27.png"
+  },
+  {
+    "title": "🔍 What is Behavior-Driven Development (BDD) 🛠️",
+    "description": "Collaboration with Behavior-Driven Development (BDD) by Understanding BDD, Integration with Agile, Practical Application, and Best Practices.",
+    "link": "https://hardikchotaliya.hashnode.dev/what-is-behavior-driven-development-bdd",
+    "image": "/imgs/article26.png"
+  },
+  {
+    "title": "🚨 How to Send Email Reports When Automation Fails: A Step-by-Step Guide",
+    "description": "Learn how to automatically send email reports when your automation suite fails. Step-by-step guide with Node.js, AWS SES, and practical code samples.",
+    "link": "https://hardikchotaliya.hashnode.dev/send-email-report-automation-failures",
+    "image": "/imgs/article25.png"
+  },
+  {
+    "title": "Enhance Console Logging with a Custom Global Log Wrapper in WebDriverIO",
+    "description": "Learn how to create a custom global log wrapper in WebDriverIO for enhanced console logging. This Blog covers adding color-coded logs, handling promises…",
+    "link": "https://hardikchotaliya.hashnode.dev/enhance-console-logging-global-log-wrapper-webdriverio",
+    "image": "/imgs/article24.png"
+  },
+  {
+    "title": "WebdriverIO Configuration Guide: Setting Up Your Test Automation Framework",
+    "description": "Master WebdriverIO configuration! Learn how to install, configure, write tests & manage dependencies for efficient test automation (with code examples)",
+    "link": "https://hardikchotaliya.hashnode.dev/webdriverio-configuration-guide-setting-up-your-test-automation-framework",
+    "image": "/imgs/article23.png"
+  },
+  {
+    "title": "🗃️ The Ultimate Toolset for Becoming a Top 1% SDET 🧰",
+    "description": "Discover the tools that every aspiring top 1% SDET must master. Learn how to build a powerful test automation framework using these essential tools.",
+    "link": "https://hardikchotaliya.hashnode.dev/the-ultimate-toolset-for-becoming-a-top-1-sdet-must-have-tools-before-developing-a-test-automation-framework",
+    "image": "/imgs/article22.png"
+  },
+  {
+    "title": "🚀 What’s New in WebdriverIO v9: Key Features & Updates for 2024",
+    "description": "Discover the key updates in WebdriverIO v9, released in 2024. Learn about WebDriver Bidi integration, TypeScript enhancements, Puppeteer support, and more.",
+    "link": "https://hardikchotaliya.hashnode.dev/webdriverio-v9-features-updates-2024",
+    "image": "/imgs/article21.png"
+  },
+  {
+    "title": "⏳ WebDriver BiDi: Revolutionizing Browser Automation Protocols for Modern Testing",
+    "description": "WebDriver BiDi redefines browser automation with real-time control, event-driven architecture, and advanced testing features.",
+    "link": "https://hardikchotaliya.hashnode.dev/webdriver-bidi-browser-automation-protocol-guide",
+    "image": "/imgs/article20.png"
+  },
+  {
+    "title": "🖼️ Comprehensive Guide to Image Testing & Optimization for E-commerce Websites",
+    "description": "Image testing for e-commerce sites is crucial. Learn how to optimize images, enhance user experience, and improve your site’s SEO performance.",
+    "link": "https://hardikchotaliya.hashnode.dev/image-testing-optimization-ecommerce-guide",
+    "image": "/imgs/article19.png"
+  },
+  {
+    "title": "🌐 Mastering Browser Architecture for QA Professionals 🚀",
+    "description": "Browser Architecture - Learn key browser components like rendering engines, JavaScript engines, and networking layers, tailored for QA professionals in…",
+    "link": "https://hardikchotaliya.hashnode.dev/mastering-browser-architecture-for-qa-testers",
+    "image": "/imgs/article18.png"
+  },
+  {
+    "title": "🏋️ How to Perform Load, Performance Testing Using the Gatling Recorder?",
+    "description": "Beginner's Guide: Running Load, Performance Testing Using Gatling Recorder",
+    "link": "https://hardikchotaliya.hashnode.dev/load-performance-testing-gatling-recorder-guide",
+    "image": "/imgs/article17.png"
+  },
+  {
+    "title": "🏗️ How to Install Gatling on Mac with VS Code and Scala: A Step-by-Step Guide",
+    "description": "Gatling, a powerful load-testing tool, can be installed on your Mac alongside VS Code for easier development. Let's walk through the steps to set it up!",
+    "link": "https://hardikchotaliya.hashnode.dev/install-gatling-mac-vs-code-scala-guide",
+    "image": "/imgs/article16.png"
+  },
+  {
+    "title": "🔐 Automate Basic Authentication Popups: A Step-by-Step Guide Using WebdriverIO 👍",
+    "description": "Automate Basic Authentication in your tests with WebdriverIO. Learn step-by-step how to handle popups and secure your automation process.",
+    "link": "https://hardikchotaliya.hashnode.dev/automate-basic-authentication-popups-webdriverio-guide",
+    "image": "/imgs/article15.png"
+  },
+  {
+    "title": "🔍 WebDriverIO Image Validation: Automate Broken Image Detection Effortlessly",
+    "description": "Learn how to automate broken image detection with WebDriverIO Image Validation. This guide offers practical solutions for effective image testing.",
+    "link": "https://hardikchotaliya.hashnode.dev/webdriverio-image-validation-automate-broken-images",
+    "image": "/imgs/article14.png"
+  },
+  {
+    "title": "👨🏼‍🏫 Mastering Performance Testing with WebDriverIO",
+    "description": "Unlock the secrets of effective performance testing using WebDriverIO automation tool. Dive into step-by-step instructions.",
+    "link": "https://hardikchotaliya.hashnode.dev/performance-testing-webdriverio-guide",
+    "image": "/imgs/article13.png"
+  },
+  {
+    "title": "📅 QA Lead Daily Tasks: Ensuring Software Quality",
+    "description": "An article about the daily tasks of a QA lead to ensure software quality.",
+    "link": "https://hardikchotaliya.hashnode.dev/qa-lead-daily-tasks-software-quality",
+    "image": "/imgs/article12.png"
+  },
+  {
+    "title": "🔀 The Ultimate Guide to Naming Git Branches: Best Practices and Tips",
+    "description": "An article about best practices and tips for naming Git branches.",
+    "link": "https://hardikchotaliya.hashnode.dev/the-ultimate-guide-to-naming-git-branches-best-practices-and-tips",
+    "image": "/imgs/article11.png"
+  },
+  {
+    "title": "🌐 How to Set Up a World Object: Seamlessly Exchange Data Between Steps in WebdriverIO TypeScript Cucumber Automation Framework",
+    "description": "An article about setting up a World object to exchange data between steps in WebdriverIO TypeScript Cucumber frameworks.",
+    "link": "https://hardikchotaliya.hashnode.dev/how-to-set-up-a-world-object-seamlessly-exchange-data-between-steps-in-webdriverio-typescript-cucumber-automation-framework",
+    "image": "/imgs/article10.png"
+  },
+  {
+    "title": "🔍 Understanding the Difference Between Data Tables and Scenario Outlines in BDD Framework",
+    "description": "An article about the differences between data tables and scenario outlines in BDD frameworks.",
+    "link": "https://hardikchotaliya.hashnode.dev/understanding-the-difference-between-data-tables-and-scenario-outlines-in-bdd-framework",
+    "image": "/imgs/article9.png"
+  },
+  {
+    "title": "🔧 Setting Up a .env Environment File for WebdriverIO TypeScript Framework",
+    "description": "An article about setting up a .env environment file in WebdriverIO TypeScript frameworks.",
+    "link": "https://hardikchotaliya.hashnode.dev/setting-up-a-env-environment-file-for-webdriverio-typescript-framework",
+    "image": "/imgs/article8.png"
+  },
+  {
+    "title": "📋 A Complete Guide to Setting Up Logging in WebdriverIO Frameworks",
+    "description": "An article about setting up effective logging in WebdriverIO frameworks.",
+    "link": "https://hardikchotaliya.hashnode.dev/a-complete-guide-to-setting-up-logging-in-webdriverio-frameworks",
+    "image": "/imgs/article7.png"
+  },
+  {
+    "title": "🐞 Efficient Bug Tracking in Jira: A Guide",
+    "description": "An article about efficient bug tracking practices in Jira.",
+    "link": "https://hardikchotaliya.hashnode.dev/efficient-bug-tracking-in-jira-guide",
+    "image": "/imgs/article6.png"
+  },
+  {
+    "title": "🧹 Automation Testing Best Practices: Clean Code",
+    "description": "An article about best practices for writing clean code in automation testing.",
+    "link": "https://hardikchotaliya.hashnode.dev/automation-testing-best-practices-clean-code",
+    "image": "/imgs/article5.png"
+  },
+  {
+    "title": "📝 Test Case Naming Convention for Automation Frameworks",
+    "description": "An article about effective test case naming conventions for automation frameworks.",
+    "link": "https://hardikchotaliya.hashnode.dev/test-case-naming-convention-for-automation-frameworks",
+    "image": "/imgs/article4.png"
+  },
+  {
+    "title": "🎭 Unleashing the Power of BDD: Writing Effective Scenarios Beyond the UI",
+    "description": "An article about writing effective BDD scenarios beyond the UI.",
+    "link": "https://hardikchotaliya.hashnode.dev/unleashing-the-power-of-bdd-writing-effective-scenarios-beyond-the-ui",
+    "image": "/imgs/article3.png"
+  },
+  {
+    "title": "🛠️ QA Automation: Challenges and Solutions",
+    "description": "An article about common QA automation challenges and solutions.",
+    "link": "https://hardikchotaliya.hashnode.dev/qa-automation-challenges-and-solutions",
+    "image": "/imgs/article2.png"
+  },
+  {
+    "title": "🔀 WebdriverIO v7 to v8 Migration Guide",
+    "description": "A guide to transitioning from WebdriverIO v7 to v8.",
+    "link": "https://hardikchotaliya.hashnode.dev/webdriverio-v7-to-v8-migration-guide",
+    "image": "/imgs/article1.png"
+  }
+]
