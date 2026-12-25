@@ -8,21 +8,31 @@ import Offer from '@/components/offer/Offer';
 import Services from '@/components/services/Services';
 import Certificates from './../components/certificates/Certificates';
 import Blog from '@/components/blog/Blog';
+import CaseStudies from '@/components/caseStudies/CaseStudies';
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
 import { pageTitle, yearsOfExperience } from '@/lib/profile';
+import { getBlogPosts } from '@/lib/blog';
 
-// The year count is computed on the server and handed down as a prop, so the
-// HTML and the hydrated page always agree. Re-rendered at most once a day, so
-// "N+ years" rolls over by itself without a redeploy.
+// The year count and the blog posts are computed on the server and handed down
+// as props, so the HTML and the hydrated page always agree. The page is
+// re-rendered at most once an hour: a new post on the blog, or the next
+// "N+ years", shows up without a redeploy.
 export async function getStaticProps() {
+  // During the build a feed failure falls back to the committed list. On the
+  // running site a failure keeps the last good page instead (see lib/blog.js).
+  const building = process.env.NEXT_PHASE === 'phase-production-build';
+  const production = process.env.NODE_ENV === 'production';
   return {
-    props: { years: yearsOfExperience() },
-    revalidate: 86400,
+    props: {
+      years: yearsOfExperience(),
+      posts: await getBlogPosts({ keepLastGood: production && !building }),
+    },
+    revalidate: 3600,
   };
 }
 
-export default function Home({ years }) {
+export default function Home({ years, posts }) {
   const [showScroller, setShowScroller] = useState(false);
 
   useEffect(() => {
@@ -78,7 +88,10 @@ export default function Home({ years }) {
           <Skills />
         </div>
         <div className="mt-16">
-          <Blog />
+          <CaseStudies />
+        </div>
+        <div className="mt-16">
+          <Blog posts={posts} />
         </div>
         <div className="mt-16">
           <Certificates />
