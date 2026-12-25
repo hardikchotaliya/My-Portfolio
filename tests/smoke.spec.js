@@ -149,6 +149,24 @@ test('the first blog card links to the pinned article', async ({ page }) => {
   );
 });
 
+test('three case studies, each with problem, what I built, result', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const studies = page.locator('#case-studies article');
+  await expect(studies).toHaveCount(3);
+  for (const study of await studies.all()) {
+    await expect(study.locator('dt')).toHaveText([
+      'Problem',
+      'What I built',
+      'Result',
+    ]);
+    for (const text of await study.locator('dd').allInnerTexts()) {
+      expect(text.trim()).not.toBe('');
+    }
+  }
+});
+
 test('/Test returns 404', async ({ request }) => {
   const response = await request.get('/Test');
   expect(response.status()).toBe(404);
