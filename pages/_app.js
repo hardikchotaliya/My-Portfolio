@@ -19,20 +19,25 @@ import { useEffect } from 'react';
 import Head from 'next/head';
 export default function MyApp({ Component, pageProps }) {
   useEffect(() => {
+    // This site no longer uses a service worker. Browsers that visited an
+    // earlier version still have one. Ask each to fetch /sw.js now: the file
+    // there replaces the old worker, deletes its caches and unregisters
+    // itself. If /sw.js cannot be fetched, unregister the old worker directly.
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker
-          .register('/sw.js')
-          .then((registration) => {
-            console.log(
-              'Service Worker registered with scope:',
-              registration.scope
-            );
-          })
-          .catch((error) => {
-            console.error('Service Worker registration failed:', error);
-          });
-      });
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) =>
+          registrations.forEach((registration) =>
+            registration.update().catch(() => registration.unregister())
+          )
+        )
+        .catch(() => {});
+    }
+    if ('caches' in window) {
+      caches
+        .keys()
+        .then((keys) => keys.forEach((key) => caches.delete(key)))
+        .catch(() => {});
     }
   }, []);
   return (

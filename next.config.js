@@ -1,12 +1,8 @@
-
-const withPWA = require('next-pwa')({
-  dest: 'public',
-  register: true,
-  skipWaiting: true,
-  disable: process.env.NODE_ENV === 'development',
-});
-
-module.exports = withPWA({
+module.exports = {
   reactStrictMode: true,
-  // compress: true,
-});
+  images: {
+    // Cover images of blog posts that have no local copy in public/imgs are
+    // served from Hashnode's CDN. See lib/blog.js.
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.hashnode.com' }],
+  },
+};
