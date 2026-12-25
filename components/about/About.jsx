@@ -4,8 +4,9 @@ import HyperOne from '../customH1/HyperOne';
 import CustomButton from '../button/CustomButton';
 import Link from 'next/link';
 import { AboutFallback } from '../image/Fallback';
+import { aboutText as buildAboutText, profile } from '@/lib/profile';
 
-const About = () => {
+const About = ({ years }) => {
   const [isVisible, setIsVisible] = useState(false);
   const ref1 = useRef(null);
   const ref2 = useRef(null);
@@ -59,8 +60,7 @@ const About = () => {
     ),
     []
   );
-  const aboutText = 
-      `A results-driven Automation Test Engineer focused on delivering high-quality software through effective test automation strategies. Proficient in developing and maintaining robust test frameworks using tools like WebDriverIO, Selenium and various programming languages like JavaScript/TypeScript. Passionate about continuous improvement and ensuring seamless integration of testing within the CI/CD pipeline.`;
+  const aboutText = buildAboutText(years);
   return useMemo(
     () => (
       <div id="about" className={`${styles['about-container']}`}>
@@ -68,27 +68,24 @@ const About = () => {
           <section className={styles.imageSection}>{memoizedImage}</section>
           <section className={`${styles.infosection}`}>
             <HyperOne value={'About Me'} />
-            <h2 className="text-2xl">
-              {' '}
-              Automation Test Engineer 
-            </h2>
+            <h2 className="text-2xl">{profile.role}</h2>
             <p className="text-xl text-justify">{aboutText}</p>
             <div className={`${styles.personalInfo}`}>
               <div>
                 <span className="font-bold">Full Name:</span>
-                <span>Hardik Chotaliya</span>
+                <span>{profile.name}</span>
               </div>
               <div>
                 <span className="font-bold">Email:</span>
-                <span>hardikchotaliya26@gmail.com</span>
+                <span>{profile.email}</span>
               </div>
               <div>
-                <span className="font-bold">Field:</span>
-                <span>Software Engineering</span>
+                <span className="font-bold">Title:</span>
+                <span>{profile.officialTitle}</span>
               </div>
               <div>
-                <span className="font-bold">Availability:</span>
-                <span>Available for work</span>
+                <span className="font-bold">Company:</span>
+                <span>{profile.employer}</span>
               </div>
             </div>
             {/* <Link

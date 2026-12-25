@@ -6,9 +6,8 @@ export default function NavBar() {
   const navigation = [
     { id: 1, name: 'Home', href: '#home' },
     { id: 2, name: 'About', href: '#about' },
-    { id: 3, name: 'Services', href: '#services' },
+    { id: 3, name: 'What I do', href: '#what-i-do' },
     { id: 4, name: 'Skills', href: '#skills' },
-    { id: 5, name: 'Projects', href: '#projects' },
     { id: 6, name: 'Blog', href: '#blog' },
     { id: 7, name: 'Certificates', href: '#certificates' },
     { id: 8, name: 'Contact', href: '#contact' },

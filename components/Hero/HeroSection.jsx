@@ -2,8 +2,9 @@ import SocialLinks from '../socialLinks/SocialLinks';
 import NavBar from '../nav/NavBar';
 import { Suspense, lazy } from 'react';
 import { HeroFallback } from '../image/Fallback';
+import { experienceLabel, profile, stackLine } from '@/lib/profile';
 const LazyHeroImage = lazy(() => import('./HeroImage'));
-const HeroSection = () => {
+const HeroSection = ({ years }) => {
   return (
     <div
       id="home"
@@ -19,7 +20,7 @@ const HeroSection = () => {
         <div className="flex justify-center items-center max-w-2xl py-32 sm:py-48 lg:py-48">
           <div className="select-none flex flex-col justify-center items-center align-middle">
             <p className={`text-4xl text-center font-bold mb-2 sm:text-5xl `}>
-              Hello world! 👋 <br/> I&apos;m an Automation Test Engineer 💻
+              Hello world! 👋 <br /> I&apos;m a {profile.role}
             </p>
             <div>
               <div className="relative w-72 h-72">
@@ -31,7 +32,12 @@ const HeroSection = () => {
               </div>
             </div>
             <p className="mt-6 text-xl text-justify leading-8 ">
-              I&apos;m Hardik Chotaliya. A passionate Automation Test Engineer from India.📍 Specializing in Automation Framework development. {' '}
+              I&apos;m {profile.name}. {profile.oneLiner}
+            </p>
+            <p className="mt-4 text-lg text-center leading-8">{stackLine}</p>
+            <p className="text-lg text-center leading-8">
+              {experienceLabel(years)} in QA · {profile.officialTitle} at{' '}
+              {profile.employer}
             </p>
           </div>
         </div>
