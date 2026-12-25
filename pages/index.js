@@ -5,19 +5,24 @@ import About from '@/components/about/About';
 import ContactMe from '@/components/contact/ContactMe';
 import Footer from '@/components/footer/Footer';
 import Offer from '@/components/offer/Offer';
-import Projects from '@/components/projects/Projects';
 import Services from '@/components/services/Services';
 import Certificates from './../components/certificates/Certificates';
 import Blog from '@/components/blog/Blog';
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
+import { pageTitle, yearsOfExperience } from '@/lib/profile';
 
-export default function Home() {
-  Home.getInitialProps = async ({ res }) => {
-    res?.setHeader('Cache-Control', 'public, max-age=3600');
-    return {};
+// The year count is computed on the server and handed down as a prop, so the
+// HTML and the hydrated page always agree. Re-rendered at most once a day, so
+// "N+ years" rolls over by itself without a redeploy.
+export async function getStaticProps() {
+  return {
+    props: { years: yearsOfExperience() },
+    revalidate: 86400,
   };
+}
 
+export default function Home({ years }) {
   const [showScroller, setShowScroller] = useState(false);
 
   useEffect(() => {
@@ -56,24 +61,21 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Hardik Chotaliya | SDET</title>
+        <title>{pageTitle}</title>
       </Head>
 
       <Animation />
-      <HeroSection />
+      <HeroSection years={years} />
 
       <div className="relative container mx-auto sm:col-span-12 flex flex-col items-center justify-center align-middle">
         <div className="mt-16">
-          <About />
+          <About years={years} />
         </div>
         <div className="mt-16">
           <Services />
         </div>
         <div className="mt-16">
           <Skills />
-        </div>
-        <div className="mt-16">
-          <Projects />
         </div>
         <div className="mt-16">
           <Blog />

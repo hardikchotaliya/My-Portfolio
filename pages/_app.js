@@ -9,6 +9,12 @@ const montserrat = Rubik({
   preload: false,
 });
 import { ThemeProvider } from '@/context/ContextProvider';
+import {
+  metaDescription,
+  metaKeywords,
+  pageTitle,
+  profile,
+} from '@/lib/profile';
 import { useEffect } from 'react';
 import Head from 'next/head';
 export default function MyApp({ Component, pageProps }) {
@@ -40,22 +46,13 @@ export default function MyApp({ Component, pageProps }) {
           content="width=device-width, initial-scale=1"
         ></meta>
         <meta charSet="UTF-8" />
-        <meta
-          name="description"
-          content="I'm a Automation Test Engineer with 10 Years Experience of Self Learning and Projects Experience,"
-        />
-        <meta name="copyright" content="Hardik Chotaliya" />
-        <meta
-          name="keywords"
-          content="Hardik, Hardik Chotaliya, Hardik Bharat Chotaliya, hardikchotaliya, Chotaliya, tester, QA, Automation Test engineer, Automation, Test engineer, SDET, Automation Engineer, frontend, Front-end, backend, Back-end, fullstack, Full-stack, engineer, Engineer, freelancer, uiux, designer, bussiness, web3, PWA, performance, Optimization"
-        />
-        <meta name="author" content="Hardik Chotaliya" />
-        <meta property="og:title" content="Hardik Chotaliya Automation Test Engineer" />
-        <meta
-          property="og:description"
-          content="Hello My Name is Hardik Chotaliya, I'm a Automation Test Engineer specalize in Automation Framework Development"
-        />
-        <meta property="og:url" content="https://hardikchotaliya.vercel.app/" />
+        <meta name="description" content={metaDescription} />
+        <meta name="copyright" content={profile.name} />
+        <meta name="keywords" content={metaKeywords} />
+        <meta name="author" content={profile.name} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={metaDescription} />
+        <meta property="og:url" content={profile.url} />
         <meta name="robots" content="all" />
       </Head>
       <style jsx global>{`
