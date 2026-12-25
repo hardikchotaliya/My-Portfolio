@@ -4,7 +4,7 @@ export default function HeroImage() {
   return (
     <Image
       alt="Hardik image"
-      src="/imgs/me.png"
+      src="/imgs/hardik-chotaliya.png"
       width={288}
       height={288}
       layout="fixed"
