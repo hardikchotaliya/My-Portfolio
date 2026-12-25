@@ -30,10 +30,14 @@ jobs:
 
       - run: npm run lint
 
-      - run: npm run build
-
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      # The Chromium download is the slowest step and its time varies, so it
+      # runs while the site builds. A headless run needs only the headless shell.
+      - name: Build, and install Chromium meanwhile
+        run: |
+          npx playwright install --with-deps --only-shell chromium > "$RUNNER_TEMP/chromium-install.log" 2>&1 &
+          install=$!
+          npm run build
+          wait "$install" || { cat "$RUNNER_TEMP/chromium-install.log"; exit 1; }
 
       - name: Smoke spec
         run: npm run test:smoke
