@@ -18,6 +18,17 @@
   border: 2px solid var(--textColor);
 }
 
+/* A one-colour SVG file used as a mask and filled with the text colour, so the
+   mark is light on the dark theme and dark on the light theme. */
+.themed {
+  display: block;
+  width: 42px;
+  height: 42px;
+  background-color: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
 /* Text chip: a skill that has no icon. Same surface, border and hover colour
    as .card; the width follows the label and it stays a pill on hover. */
 .chip {
