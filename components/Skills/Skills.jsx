@@ -55,18 +55,34 @@ const Skills = () => {
       {skillGroups.map((group) => (
         <div key={group.title} className="mt-12">
           <h2 className="text-2xl font-bold text-center">{group.title}</h2>
-          <div className="skillCard mt-6 flex justify-center flex-wrap lg:mx-32 z-1 gap-8 ">
-            {group.skills.map((skill) => (
-              <SkillCard
-                key={skill.name}
-                name={skill.name}
-                imageSrc={skill.imageSrc}
-                icon={skill.icon}
-                color={skill.color}
-                themed={skill.themed}
-              />
-            ))}
-          </div>
+          <ul className="mt-6 flex justify-center flex-wrap lg:mx-32 z-1 gap-x-3 gap-y-6 sm:gap-x-4">
+            {group.skills.map((skill) => {
+              // A text chip already shows the name, so it gets no label.
+              const hasIcon = Boolean(skill.imageSrc || skill.icon);
+              return (
+                <li
+                  key={skill.name}
+                  className="flex flex-col items-center gap-2 w-20 sm:w-24"
+                >
+                  {/* "skillCard" keeps the light-theme card colour from globals.css */}
+                  <div className="skillCard">
+                    <SkillCard
+                      name={skill.name}
+                      imageSrc={skill.imageSrc}
+                      icon={skill.icon}
+                      color={skill.color}
+                      themed={skill.themed}
+                    />
+                  </div>
+                  {hasIcon && (
+                    <span className="text-xs sm:text-sm text-center leading-tight">
+                      {skill.name}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       ))}
     </div>
