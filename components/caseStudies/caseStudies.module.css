@@ -1,0 +1,10 @@
+/* Same card look as the "What I do" cards (components/services/service.module.css),
+   without a fixed text colour, so the text follows the dark or light theme. */
+.card {
+  background: rgba(255, 255, 255, 0.068);
+  border-radius: 37px;
+}
+
+:global(.light) .card {
+  background-color: #dcdcdc;
+}

@@ -8,6 +8,7 @@ export default function NavBar() {
     { id: 2, name: 'About', href: '#about' },
     { id: 3, name: 'What I do', href: '#what-i-do' },
     { id: 4, name: 'Skills', href: '#skills' },
+    { id: 5, name: 'Case studies', href: '#case-studies' },
     { id: 6, name: 'Blog', href: '#blog' },
     { id: 7, name: 'Certificates', href: '#certificates' },
     { id: 8, name: 'Contact', href: '#contact' },
@@ -51,7 +52,7 @@ export default function NavBar() {
                 return (
                   <Link
                     onClick={navlink.onClick}
-                    className="text-white px-3 py-2 rounded-md text-lg font-medium transition-all duration-300 ease-in-out hover:text-xl hover:scale-105"
+                    className="text-white px-2 xl:px-3 py-2 rounded-md text-base xl:text-lg whitespace-nowrap font-medium transition-all duration-300 ease-in-out hover:text-xl hover:scale-105"
                     key={navlink.id}
                     href={navlink.href}
                   >

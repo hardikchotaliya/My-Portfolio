@@ -4,13 +4,15 @@ const BlogCard = ({ post }) => {
   return (
     <div className="transform hover:rotate-2 hover:scale-105 transition-transform duration-300">
       <div className="border border-gray-300 rounded-lg overflow-hidden h-full flex flex-col">
-        <div className="relative h-48 w-full">
-          <Image
-            src={post.image}
-            alt={post.title}
-            layout="fill"
-            objectFit="cover"
-          />
+        <div className="relative h-48 w-full bg-secondary">
+          {post.image && (
+            <Image
+              src={post.image}
+              alt={post.title}
+              layout="fill"
+              objectFit="cover"
+            />
+          )}
         </div>
         <div className="p-4 flex-grow">
           <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
