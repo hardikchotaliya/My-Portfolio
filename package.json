@@ -13,9 +13,9 @@
     "@emailjs/browser": "^3.12.1",
     "@vercel/analytics": "^1.0.2",
     "autoprefixer": "10.4.15",
-    "eslint": "8.47.0",
-    "eslint-config-next": "13.4.17",
-    "next": "13.4.17",
+    "eslint": "8.57.1",
+    "eslint-config-next": "15.5.31",
+    "next": "15.5.31",
     "postcss": "8.5.35",
     "prettier": "^3.0.2",
     "react": "18.2.0",
@@ -29,5 +29,10 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "$postcss"
+    }
   }
 }
