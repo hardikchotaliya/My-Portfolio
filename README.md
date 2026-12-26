@@ -41,7 +41,7 @@ The site used to register a caching service worker. It no longer does. `public/s
 
 ## Built with
 
-- Next.js 13 (pages router) and React 18
+- Next.js 15 (pages router) and React 18
 - Tailwind CSS 3
 - Plain JavaScript
 
