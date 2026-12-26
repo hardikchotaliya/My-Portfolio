@@ -33,7 +33,11 @@ The case studies and their figures are at the top of [`components/caseStudies/Ca
 
 ## Certificates
 
-The list is at the top of `components/certificates/Certificates.jsx`. Adding a certificate is one line: name, issuer, year and an image in `public/imgs`.
+The list is at the top of `components/certificates/Certificates.jsx`. Adding a certificate is one line: name, issuer, year and an image in `public/imgs`. `featured: true` puts it in the large row at the top, which fits three. Clicking a certificate enlarges it.
+
+## Site icon
+
+The "H" and dot from the header. `public/favicon.ico` and `public/icon.svg` are for browser tabs, `public/apple-touch-icon.png` is for iPhones and iPads, and the `public/icon-*.png` files are listed in `public/manifest.json`.
 
 ## Service worker
 
@@ -57,7 +61,7 @@ npm start       # serve the production build
 
 ## Smoke test
 
-One Playwright spec, `tests/smoke.spec.js`, checks the built site in Chromium: the role in the title, og:title and hero; no outdated wording in the source or the page; each certificate shown once; the pinned article first; three case studies; `/Test` gone; every internal link and anchor resolving. It blocks any request to another host and never submits the contact form.
+One Playwright spec, `tests/smoke.spec.js`, checks the built site in Chromium: the role in the title, og:title and hero; no outdated wording in the source or the page; each certificate shown once, and enlarged on click; every menu link stopping with its section title in view; the pinned article first; three case studies; `/Test` gone; every internal link and anchor resolving. It blocks any request to another host and never submits the contact form.
 
 ```bash
 npx playwright install chromium   # once

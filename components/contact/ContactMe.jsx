@@ -75,11 +75,10 @@ export default function ContactMe() {
           border-radius: 4px;
         }
       `}</style>
-      <div className="my-16">
+      <div id="contact" className="my-16">
         <HyperOne value={'Contact me'} />
       </div>
       <main
-        id="contact"
         className="container mx-auto flex flex-col sm:flex-row justify-center items-center"
       >
         <section className="mx-8 sm:mx-16 flex flex-col max-w-xl">

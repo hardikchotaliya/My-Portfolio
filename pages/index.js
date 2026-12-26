@@ -93,7 +93,7 @@ export default function Home({ years, posts }) {
         <div className="mt-16">
           <Blog posts={posts} />
         </div>
-        <div className="mt-16">
+        <div className="mt-16 w-full">
           <Certificates />
         </div>
         <Offer />

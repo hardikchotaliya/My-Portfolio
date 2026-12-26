@@ -19,15 +19,6 @@ body {
   overflow-x: hidden;
 }
 
-#certificates {
-  width: 100vw;
-  position: relative;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-}
-
 .image-skeleton {
   width: 500px;
   height: 300px;
@@ -80,6 +71,9 @@ body {
 
 html {
   scroll-behavior: smooth;
+  /* The menu bar is fixed and 4rem tall (h-16 in NavBar.jsx). Without this a
+     menu link stops with the section title hidden behind it. */
+  scroll-padding-top: 5rem;
 }
 
 body {
