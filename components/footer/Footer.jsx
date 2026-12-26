@@ -43,21 +43,19 @@ export default function Footer() {
           </Anchor>
         ))}
       </div>
-      {/* <p className="text-center mt-4 text-lg font-bold">
-        © {new Date().getFullYear()} Hardik Chotaliya. @Credit:- Created byHadil Ben Abdallah. All rights reserved.
-      </p> */}
       <p className="text-center mt-4 text-lg font-bold">
-        © {new Date().getFullYear()} Hardik Chotaliya. All rights reserved.
-        Template by&nbsp;
+        © {new Date().getFullYear()} Hardik Chotaliya
+      </p>
+      <p className="text-center mt-1 text-sm opacity-75">
+        Based on a template by{' '}
         <a
           href="https://www.linkedin.com/in/hadil-ben-abdallah"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blue-500 hover:underline"
+          className="underline hover:text-[#0EA5E9]"
         >
           Hadil Ben Abdallah
         </a>
-        .
       </p>
     </footer>
   );
