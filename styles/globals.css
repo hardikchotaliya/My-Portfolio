@@ -142,6 +142,8 @@ a:hover {
 }
 
 .light h1,
+.light .maingeader,
+.light .card h3,
 .light p {
   color: var(--mainColor) !important;
 }

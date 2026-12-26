@@ -19,9 +19,9 @@ const HeroSection = ({ years }) => {
       <div className="px-6 lg:px-8">
         <div className="flex justify-center items-center max-w-2xl py-32 sm:py-48 lg:py-48">
           <div className="select-none flex flex-col justify-center items-center align-middle">
-            <p className={`text-4xl text-center font-bold mb-2 sm:text-5xl `}>
+            <h1 className={`text-4xl text-center font-bold mb-2 sm:text-5xl `}>
               Hello world! 👋 <br /> I&apos;m a {profile.role}
-            </p>
+            </h1>
             <div>
               <div className="relative w-72 h-72">
                 <div className="absolute inset-0">

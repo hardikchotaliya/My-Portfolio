@@ -36,13 +36,14 @@ export default function NavBar() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center">
             <div className="flex-shrink-0">
-              <Link href="#home" onClick={handleLogoClick}>
-                <h3
-                  aria-label="Hardik Chotaliya"
-                  className="text-sky-600 text-3xl font-bold"
-                >
+              <Link
+                href="#home"
+                onClick={handleLogoClick}
+                aria-label="Hardik Chotaliya"
+              >
+                <div className="text-sky-600 text-3xl font-bold">
                   HARDIK<span className="text-white text-3xl font-bold">.</span>DEV
-                </h3>
+                </div>
               </Link>
             </div>
           </div>
