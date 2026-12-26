@@ -1,0 +1,130 @@
+/* Same card look as the case studies, following the dark or light theme. */
+.card {
+  background: rgba(255, 255, 255, 0.068);
+  border-radius: 24px;
+}
+
+:global(.light) .card {
+  background-color: #dcdcdc;
+}
+
+/* globals.css gives every span the text cursor; the whole card is a button. */
+.certificate,
+.certificate * {
+  cursor: var(--pointer-cursor);
+}
+
+.certificate:focus-visible,
+.viewer button:focus-visible {
+  outline: 3px solid var(--textColor);
+  outline-offset: 4px;
+}
+
+.picture img {
+  transition: transform 0.35s ease;
+}
+
+.certificate:hover .picture img {
+  transform: scale(1.05);
+}
+
+.certificate:hover .name {
+  color: var(--textColor);
+}
+
+.issuer {
+  opacity: 0.75;
+}
+
+/* The enlarged view covers the page in both themes. */
+.viewer {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 56px 20px 24px;
+  background: rgba(0, 0, 0, 0.95);
+  color: white;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'previous image next'
+    'caption caption caption';
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.image {
+  grid-area: image;
+  position: relative;
+  height: 100%;
+}
+
+.caption {
+  grid-area: caption;
+  text-align: center;
+}
+
+.previous {
+  grid-area: previous;
+}
+
+.next {
+  grid-area: next;
+}
+
+.arrow {
+  width: 46px;
+  height: 46px;
+  border: 2px solid white;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.arrow:hover {
+  background-color: var(--textColor);
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  padding: 8px 12px;
+}
+
+/* The page behind does not scroll while a certificate is enlarged. */
+:global(html):has(.viewer[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .viewer[open] {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'image image'
+      'caption caption'
+      'previous next';
+    justify-items: center;
+  }
+
+  .image {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture img {
+    transition: none;
+  }
+
+  .certificate:hover .picture img {
+    transform: none;
+  }
+}

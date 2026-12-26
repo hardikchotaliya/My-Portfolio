@@ -133,11 +133,67 @@ test('each certificate image appears exactly once', async ({ page }) => {
     ).toHaveLength(1);
   }
 
-  // Alt text is "name, issuer, year".
+  // Alt text is "name, issuer, year", without the year where the certificate
+  // does not show one.
   for (const alt of await certificates.evaluateAll((images) =>
     images.map((image) => image.getAttribute('alt'))
   )) {
-    expect(alt).toMatch(/^.+, .+, (19|20)\d{2}$/);
+    expect(alt).toMatch(/^[^,]+, [^,]+(, (19|20)\d{2})?$/);
+  }
+});
+
+test('a certificate can be enlarged, stepped through and closed', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const cards = page.locator('#certificates li button');
+  const alts = await page
+    .locator('#certificates li img')
+    .evaluateAll((images) => images.map((image) => image.getAttribute('alt')));
+  const enlarged = page.locator('#certificates dialog img');
+
+  await cards.first().click();
+  await expect(enlarged).toHaveAttribute('alt', alts[0] ?? '');
+  await page.keyboard.press('ArrowRight');
+  await expect(enlarged).toHaveAttribute('alt', alts[1] ?? '');
+  await page.keyboard.press('Escape');
+  await expect(enlarged).toHaveCount(0);
+  await expect(cards.first()).toBeFocused();
+});
+
+test('each menu link shows its section title below the menu bar', async ({
+  page,
+}) => {
+  await page.goto('/');
+  // Jump instead of gliding, so a title is never measured on its way past.
+  await page.addStyleTag({
+    content: 'html { scroll-behavior: auto !important; }',
+  });
+
+  const titles = {
+    About: 'About Me',
+    'What I do': 'What I do',
+    Skills: 'My Skills',
+    'Case studies': 'Case studies',
+    Blog: 'Blog',
+    Certificates: 'Certificates',
+    Contact: 'Contact me',
+  };
+  const menu = page.locator('nav');
+  for (const [link, title] of Object.entries(titles)) {
+    await menu.getByRole('link', { name: link, exact: true }).click();
+    const heading = page.locator('.maingeader', {
+      hasText: new RegExp(`^${title}$`),
+    });
+    await expect(heading, `title after clicking ${link}`).toBeInViewport({
+      ratio: 1,
+    });
+    const menuBox = await menu.boundingBox();
+    const titleBox = await heading.boundingBox();
+    expect(
+      titleBox?.y,
+      `${link}: the title starts below the menu bar`
+    ).toBeGreaterThanOrEqual((menuBox?.y ?? 0) + (menuBox?.height ?? 0));
   }
 });
 
@@ -181,7 +237,9 @@ test('every internal link and anchor resolves', async ({
   const origin = new URL(baseURL ?? '').origin;
 
   const hrefs = await page
-    .locator('a[href], link[rel="manifest"], link[rel="icon"]')
+    .locator(
+      'a[href], link[rel="manifest"], link[rel="icon"], link[rel="apple-touch-icon"]'
+    )
     .evaluateAll((elements) => elements.map((el) => el.getAttribute('href')));
 
   const internal = [...new Set(hrefs)]
@@ -196,7 +254,10 @@ test('every internal link and anchor resolves', async ({
 
     if (url.hash && url.pathname === '/') {
       const id = decodeURIComponent(url.hash.slice(1));
-      await expect(page.locator(`[id="${id}"]`), `anchor ${url.hash}`).toHaveCount(1);
+      await expect(
+        page.locator(`[id="${id}"]`),
+        `anchor ${url.hash}`
+      ).toHaveCount(1);
     }
   }
 });
