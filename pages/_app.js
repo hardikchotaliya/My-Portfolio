@@ -10,6 +10,7 @@ const montserrat = Rubik({
 });
 import { ThemeProvider } from '@/context/ContextProvider';
 import {
+  linkPreview,
   metaDescription,
   metaKeywords,
   pageTitle,
@@ -60,6 +61,13 @@ export default function MyApp({ Component, pageProps }) {
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={metaDescription} />
         <meta property="og:url" content={profile.url} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={profile.name} />
+        <meta property="og:image" content={linkPreview.image} />
+        <meta property="og:image:width" content={linkPreview.width} />
+        <meta property="og:image:height" content={linkPreview.height} />
+        <meta property="og:image:alt" content={linkPreview.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="robots" content="all" />
       </Head>
       <style jsx global>{`

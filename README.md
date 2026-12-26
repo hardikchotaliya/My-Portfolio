@@ -18,7 +18,7 @@ Live site: [hardikchotaliya.vercel.app](https://hardikchotaliya.vercel.app/)
 
 ## Where the copy lives
 
-The role, one-liner, stack line and About text are defined once in [`lib/profile.js`](lib/profile.js). The hero, `<title>`, meta description and og tags all read from it. The "N+ years" figure is computed there from a career start of October 2015; it is not typed anywhere.
+The role, one-liner, stack line and About text are defined once in [`lib/profile.js`](lib/profile.js). The hero, `<title>`, meta description, og tags, social links and the schema.org data for search engines all read from it. The "N+ years" figure is computed there from a career start of October 2015; it is not typed anywhere.
 
 The case studies and their figures are at the top of [`components/caseStudies/CaseStudies.jsx`](components/caseStudies/CaseStudies.jsx). Every number there is one I supplied; none is estimated.
 
@@ -34,6 +34,10 @@ The case studies and their figures are at the top of [`components/caseStudies/Ca
 ## Certificates
 
 The list is at the top of `components/certificates/Certificates.jsx`. Adding a certificate is one line: name, issuer, year and an image in `public/imgs`. `featured: true` puts it in the large row at the top, which fits three. Clicking a certificate enlarges it.
+
+## Link preview
+
+`public/og-image.jpg` is the picture LinkedIn, WhatsApp and Slack show when the site's link is shared. It is a drawing of the name, role and stack from `lib/profile.js`: if one of those changes, the picture has to be redone. LinkedIn keeps an old preview for about a week; its [Post Inspector](https://www.linkedin.com/post-inspector/) refreshes it.
 
 ## Site icon
 
@@ -61,7 +65,7 @@ npm start       # serve the production build
 
 ## Smoke test
 
-One Playwright spec, `tests/smoke.spec.js`, checks the built site in Chromium: the role in the title, og:title and hero; no outdated wording in the source or the page; each certificate shown once, and enlarged on click; every menu link stopping with its section title in view; the pinned article first; three case studies; `/Test` gone; every internal link and anchor resolving. It blocks any request to another host and never submits the contact form.
+One Playwright spec, `tests/smoke.spec.js`, checks the built site in Chromium: the role in the title, og:title and hero; one main heading and no skipped heading level; the link preview, schema.org data and sitemap; no outdated wording in the source or the page; each certificate shown once, and enlarged on click; every menu link stopping with its section title in view; the pinned article first; three case studies; `/Test` gone; every internal link and anchor resolving. It blocks any request to another host and never submits the contact form.
 
 ```bash
 npx playwright install chromium   # once
