@@ -69,6 +69,12 @@ export default function MyApp({ Component, pageProps }) {
         <meta property="og:image:alt" content={linkPreview.alt} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="robots" content="all" />
+        {/* Proves to Google Search Console who owns the site. Keep it: Google
+            checks again from time to time and drops access if it is gone. */}
+        <meta
+          name="google-site-verification"
+          content="pRhqamSkzNJeK6VFZvy16Q-U69TrP4jknGQDNe7buGM"
+        />
       </Head>
       <style jsx global>{`
         html {

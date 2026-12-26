@@ -159,6 +159,12 @@ test('a shared link has a preview picture and search engines get the facts', asy
     expect(person).not.toHaveProperty(key);
   }
 
+  // Google reads this from the HTML the server sends, without running scripts.
+  const html = await (await request.get('/')).text();
+  expect(html).toMatch(
+    /<meta name="google-site-verification" content="[\w-]+"/
+  );
+
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const sitemapError = await page.evaluate(
     (xml) =>
