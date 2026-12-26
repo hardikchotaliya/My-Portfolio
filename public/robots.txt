@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://hardikchotaliya.vercel.app/sitemap.xml

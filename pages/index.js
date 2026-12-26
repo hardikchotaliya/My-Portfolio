@@ -11,7 +11,12 @@ import Blog from '@/components/blog/Blog';
 import CaseStudies from '@/components/caseStudies/CaseStudies';
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
-import { pageTitle, yearsOfExperience } from '@/lib/profile';
+import {
+  pageTitle,
+  personSchema,
+  profile,
+  yearsOfExperience,
+} from '@/lib/profile';
 import { getBlogPosts } from '@/lib/blog';
 
 // The year count and the blog posts are computed on the server and handed down
@@ -72,6 +77,11 @@ export default function Home({ years, posts }) {
     <>
       <Head>
         <title>{pageTitle}</title>
+        <link rel="canonical" href={profile.url} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
       </Head>
 
       <Animation />

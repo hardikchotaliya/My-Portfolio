@@ -1,6 +1,6 @@
 import styles from './style.module.css';
 const HyperOne = ({ value }) => {
-  return <p className={`maingeader ${styles.h1}`}>{value}</p>;
+  return <h2 className={`maingeader ${styles.h1}`}>{value}</h2>;
 };
 
 export default HyperOne;

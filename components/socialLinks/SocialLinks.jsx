@@ -3,31 +3,32 @@ import { AiFillLinkedin, AiFillGithub, AiFillYoutube } from 'react-icons/ai';
 import { SiHashnode } from 'react-icons/si';
 import styles from './social.module.css';
 import Anchor from '../link/Anchor';
+import { profile } from '@/lib/profile';
 
 const SocialLinks = () => {
   const links = [
     {
       id: 1,
       ariaLabel: 'linkedin',
-      href: 'https://www.linkedin.com/in/hardikchotaliya/',
+      href: profile.links.linkedin,
       icon: AiFillLinkedin,
     },
     {
       id: 2,
       ariaLabel: 'github',
-      href: 'https://github.com/hardikchotaliya',
+      href: profile.links.github,
       icon: AiFillGithub,
     },
     {
       id: 3,
       ariaLabel: 'hashnode',
-      href: 'https://hardikchotaliya.hashnode.dev/',
+      href: profile.links.hashnode,
       icon: SiHashnode,
     },
     {
       id: 4,
       ariaLabel: 'youtube',
-      href: 'https://www.youtube.com/@HardikChotaliyaOfficial',
+      href: profile.links.youtube,
       icon: AiFillYoutube,
     },
   ];

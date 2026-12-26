@@ -54,7 +54,7 @@ const Skills = () => {
       </div>
       {skillGroups.map((group) => (
         <div key={group.title} className="mt-12">
-          <h2 className="text-2xl font-bold text-center">{group.title}</h2>
+          <h3 className="text-2xl font-bold text-center">{group.title}</h3>
           <ul className="mt-6 flex justify-center flex-wrap lg:mx-32 z-1 gap-x-3 gap-y-6 sm:gap-x-4">
             {group.skills.map((skill) => {
               // A text chip already shows the name, so it gets no label.

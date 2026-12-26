@@ -68,7 +68,7 @@ const About = ({ years }) => {
           <section className={styles.imageSection}>{memoizedImage}</section>
           <section className={`${styles.infosection}`}>
             <HyperOne value={'About Me'} />
-            <h2 className="text-2xl">{profile.role}</h2>
+            <h3 className="text-2xl">{profile.role}</h3>
             <p className="text-xl text-justify">{aboutText}</p>
             <div className={`${styles.personalInfo}`}>
               <div>

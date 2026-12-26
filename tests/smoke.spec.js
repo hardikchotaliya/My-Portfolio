@@ -103,6 +103,74 @@ test('title, og:title and the hero carry the role', async ({ page }) => {
   expect(pageErrors, 'uncaught errors on load').toEqual([]);
 });
 
+test('one main heading, and no heading level is skipped', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toContainText(ROLE);
+
+  const levels = await page
+    .locator('h1, h2, h3, h4, h5, h6')
+    .evaluateAll((headings) => headings.map((h) => Number(h.tagName[1])));
+  expect(levels[0], 'the page starts with its h1').toBe(1);
+  levels.slice(1).forEach((level, i) => {
+    expect(level, `heading ${i + 2}`).toBeLessThanOrEqual(levels[i] + 1);
+  });
+});
+
+test('a shared link has a preview picture and search engines get the facts', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  const content = (/** @type {string} */ property) =>
+    page.locator(`meta[property="${property}"]`).getAttribute('content');
+
+  // The tags hold the public address; fetch the same file from this build.
+  const site = (await content('og:url')) ?? '';
+  const image = new URL((await content('og:image')) ?? '');
+  expect(image.origin).toBe(new URL(site).origin);
+  const picture = await request.get(image.pathname);
+  expect(picture.status()).toBe(200);
+  expect(picture.headers()['content-type']).toBe('image/jpeg');
+  // WhatsApp may skip a large picture.
+  expect((await picture.body()).length).toBeLessThan(300_000);
+  const size = await page.evaluate(async (src) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    return [String(img.naturalWidth), String(img.naturalHeight)];
+  }, image.pathname);
+  expect(size).toEqual([
+    await content('og:image:width'),
+    await content('og:image:height'),
+  ]);
+
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    site
+  );
+  const person = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) ??
+      ''
+  );
+  expect(person).toMatchObject({ '@type': 'Person', url: site });
+  // Contact and personal details stay out of the machine-readable data.
+  for (const key of ['telephone', 'address', 'birthDate', 'email']) {
+    expect(person).not.toHaveProperty(key);
+  }
+
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const sitemapError = await page.evaluate(
+    (xml) =>
+      new DOMParser()
+        .parseFromString(xml, 'application/xml')
+        .querySelector('parsererror')?.textContent ?? null,
+    sitemap
+  );
+  expect(sitemapError, 'sitemap.xml is valid XML').toBeNull();
+  expect(sitemap).toContain(`<loc>${site}</loc>`);
+});
+
 test('each certificate image appears exactly once', async ({ page }) => {
   await page.goto('/');
 
